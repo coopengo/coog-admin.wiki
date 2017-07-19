@@ -15,10 +15,9 @@ via la commande **_edit-config_**
 ### Utilisation
 
 Pour lancer la commande de sauvegarde, il suffit de se placer dans le 
-répertoire  **_coog-admin_** et d’exécuter la commande en tant que super 
-utilisateur :
+répertoire  **_coog-admin_** et d’exécuter la commande suivante:
 ```bash
-sudo ./backup save
+./backup save
 ```
 
 Vous trouverez ensuite une archive pour la base de données et une pour les 
@@ -38,8 +37,8 @@ Cette commande supprime les sauvegardes quotidiennes de plus de 7 jours.
 
 Ces deux commandes peuvent être programmées dans une *crontab* pour s’exécuter 
 de manière automatique tous les jours.
-Pour cela, il faut éditer la *crontab* de l'utilisateur *root* (*sudo crontab
--e*) et ajouter les lignes suivantes:
+Pour cela, il faut éditer la *crontab* de l'utilisateur (*crontab -e*) et
+ajouter les lignes suivantes:
 
 ```bash
 <min> <h> * * * USER=<username> DB_NAME=<db_name> COOG_DATA=<path_to_data> <path/to/coog-admin/>/backup save
@@ -65,10 +64,10 @@ via the **_edit-config_** command.
 
 ### Utilisation
 
-To run the backup command, just go to coog-admin and execute the command as
-superuser :
+To run the backup command, just go to coog-admin and execute the
+following command :
 ```bash
-sudo ./backup save
+./backup save
 ```
 
 You will then find an archive for the database and one for the attachments in
@@ -87,8 +86,8 @@ It removes daily backups older than 7 days.
 
 Both of these commands could be planned in a *crontab* to be automatically
 executed each days.
-To do this, you must edit *root* user's *crontab* (*sudo crontab -e*) and add
-following lines :
+To do this, you must edit user's *crontab* (*crontab -e*) and add following
+lines :
 
 ```bash
 <min> <h> * * * USER=<username> DB_NAME=<db_name> COOG_DATA=<path_to_data> <path/to/coog-admin/>/backup save
